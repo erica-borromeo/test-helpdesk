@@ -1,0 +1,128 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.ticket-board-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid rgb(226, 232, 241);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.ticket-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(226, 232, 241);
+  padding: 1.5rem 2rem;
+  flex-shrink: 0;
+}
+
+.view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(226, 232, 241);
+  background-color: white;
+  color: rgb(148, 163, 184);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-button:hover {
+  background-color: rgb(248, 250, 252);
+  color: rgb(71, 85, 105);
+}
+
+.view-button.active {
+  color: rgb(15, 23, 42);
+  border-color: rgb(203, 213, 225);
+  background-color: rgb(241, 245, 249);
+}
+
+.ticket-board-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.kanban-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.kanban-columns {
+  display: flex;
+  gap: 2.5rem;
+  padding: 2rem;
+  min-width: max-content;
+  height: 100%;
+}
+
+.kanban-column {
+  width: 420px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.column-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 9999px;
+  background-color: rgb(226, 232, 241);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: rgb(71, 85, 105);
+}
+
+.column-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  flex: 1;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(226, 232, 241);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(203, 213, 225);
+}
+
+.preview-panel {
+  width: 24rem;
+  flex-shrink: 0;
+  border-left: 1px solid rgb(226, 232, 241);
+  background-color: rgb(248, 250, 252);
+  overflow-y: auto;
+}

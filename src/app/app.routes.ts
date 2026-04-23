@@ -9,7 +9,7 @@ export const routes: Routes = [
   {
     path: 'main',
     component: MainShellComponent,
-    canActivate: [autoLoginPartialRoutesGuard],
+    // canActivate: [autoLoginPartialRoutesGuard], // Temporarily disabled for testing
     loadChildren: () => import('./main/main.routes').then((m) => m.routes),
   },
   { path: '', redirectTo: 'main', pathMatch: 'full' },

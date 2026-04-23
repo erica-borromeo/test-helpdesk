@@ -1,0 +1,97 @@
+@if (ticket()) {
+  <div class="preview-wrapper">
+    <div class="preview-header">
+      <div>
+        <p class="preview-ticket-id">{{ ticket().id }}</p>
+        <p class="preview-title">{{ ticket().title }}</p>
+      </div>
+      <div class="text-right">
+        @if (ticket().priority === 'HIGH') {
+          <span class="priority-badge high">HIGH</span>
+        } @else if (ticket().priority === 'MEDIUM') {
+          <span class="priority-badge medium">MEDIUM</span>
+        } @else {
+          <span class="priority-badge low">LOW</span>
+        }
+      </div>
+    </div>
+
+    <div class="preview-content">
+      @if (ticket().description) {
+        <div class="preview-section">
+          <p class="section-label">Description</p>
+          <p class="section-text">{{ ticket().description }}</p>
+        </div>
+      }
+
+      <div class="preview-section">
+        <p class="section-label">Customer</p>
+        <p class="section-value">John Doe</p>
+      </div>
+
+      <div class="preview-section">
+        <p class="section-label">Assigned To</p>
+        <div class="assignee-avatars">
+          @let assignees = ticket().assignees;
+          @if (assignees && assignees.length > 0) {
+            @for (assignee of assignees; track assignee; let i = $index) {
+              @if (i < 3) {
+                <img [src]="assignee" [alt]="'Assignee ' + i" class="avatar" />
+              }
+            }
+            @if (assignees.length > 3) {
+              <span class="avatar-count">+{{ assignees.length - 3 }}</span>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <p class="section-label">Created</p>
+        <p class="section-text">2h ago</p>
+      </div>
+
+      <div class="preview-section">
+        <p class="section-label">Category</p>
+        <p class="section-value">Technical Issue</p>
+      </div>
+
+      @let assignedTo = ticket().assignees;
+      @if (assignedTo && assignedTo.length > 0) {
+        <div class="preview-section">
+          <p class="section-label">Collaborators</p>
+          <div class="collaborators">
+            @for (assignee of assignedTo.slice(0, 3); track assignee) {
+              <img [src]="assignee" [alt]="'Collaborator'" class="collaborator-avatar" />
+            }
+            @if (assignedTo.length > 3) {
+              <span class="collaborator-count">+{{ assignedTo.length - 3 }}</span>
+            }
+          </div>
+        </div>
+      }
+
+      @if (ticket().timeLeft) {
+        <div class="preview-section">
+          <p class="section-label">Time Logged</p>
+          <p class="section-time">{{ ticket().timeLeft }}</p>
+        </div>
+      }
+
+      <div class="discussion-section">
+        <p class="section-label">Discussion</p>
+        <div class="discussion-item">
+          <img src="https://i.pravatar.cc/150?img=1" alt="John Doe" class="discussion-avatar" />
+          <div class="discussion-content">
+            <div class="discussion-meta">
+              <p class="discussion-author">John Doe</p>
+              <p class="discussion-time">2h ago</p>
+            </div>
+            <p class="discussion-text">Hi support team, I'm having trouble logging in to the mobile app since the last update. It keeps saying "Invalid Credentials" even though they work fine on the desktop.</p>
+          </div>
+        </div>
+        <textarea class="reply-box" placeholder="Write a reply..." rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+}
